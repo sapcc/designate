@@ -514,10 +514,10 @@ class HandleRecordQueryTest(oslotest.base.BaseTestCase):
             ttl=3600,
         )
         self.storage.find_zone.return_value = zone
-        self.storage.find_recordset.return_value = objects.RecordSet(            
+        self.storage.find_recordset.return_value = objects.RecordSet(
             id='71624188-8261-4f57-8ae4-2780fc31ff25',
             name='bad.example.org.',
-            type='TXT',        
+            type='TXT',
             records=objects.RecordList(objects=[
                 objects.Record(data='"line1\nline2"'),
             ])
