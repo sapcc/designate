@@ -9,106 +9,146 @@ patches:
   pr: 70
 - id: PATCH-001
   title: CI / Concourse Setup
-  depends_on: []
-  status: pending
+  status: integrated
+  commits: ["26d7e107"]
+  pr: 78
 - id: PATCH-002
   title: Custom Requirements & Proprietary Forks
   depends_on: []
-  status: pending
+  commits: ["9e7aad75"]
+  pr: 72
+  status: integrated
 - id: PATCH-003
   title: Zone Import into Non-Default Pool
   depends_on: []
-  status: pending
+  commits: ["d047c43f"]
+  pr: 77
+  status: integrated
 - id: PATCH-004
   title: SOA Fields Editable via API (refresh/retry/expire/minimum/ttl)
   depends_on: []
-  status: pending
+  commits: ["e7d5a88f"]
+  pr: 69
+  status: integrated
 - id: PATCH-005
   title: Zone Serial Settable via API
   depends_on: [PATCH-004]
-  status: pending
+  commits: ["eea30fb1"]
+  pr: 71
+  status: integrated
 - id: PATCH-006
   title: Sub-/Super-Zone Policy Checks
   depends_on: []
-  status: pending
+  commits: ["b83b04bb"]
+  pr: 73
+  status: integrated
 - id: PATCH-007
   title: Attribute Filter Considers pool_id
   depends_on: []
-  status: pending
+  commits: ["bd527802"]
+  pr: 74
+  status: integrated
 - id: PATCH-008
   title: F5 Express DNS Backend Driver
   depends_on: []
-  status: pending
+  commits: ["c400397f"]
+  pr: 75
+  status: integrated
 - id: PATCH-009
   title: Elevated Context on Zone Update
   depends_on: []
-  status: pending
+  commits: ["99c2087f"]
+  pr: 76
+  status: integrated
 - id: PATCH-010
   title: TXT Record Handling (Revert Split, 65k Limit, Quote Validation)
   depends_on: []
-  status: pending
+  pr: 79
+  status: integrated
 - id: PATCH-011
   title: Stop Service Status & Cleanup
-  depends_on: [PATCH-022]
-  status: pending
+  depends_on: []
+  commits: ["2986a1d2"]
+  pr: 92
+  status: integrated
 - id: PATCH-012
   title: WSGI Loads secrets.conf
   depends_on: []
-  status: pending
+  commits: ["122cdc67"]
+  pr: 80
+  status: integrated
 - id: PATCH-013
   title: Non-Unix Serial Formats (RFC1982)
   depends_on: [PATCH-005]
-  status: pending
+  commits: ["a63081b9"]
+  pr: 81
+  status: integrated
 - id: PATCH-014
   title: Validate API Filter as str
   depends_on: []
-  status: pending
+  commits: ["48f7d223"]
+  pr: 84
+  status: integrated
 - id: PATCH-015
   title: Better Stale Zone Detection (updated_at, max_prop_time)
-  depends_on: [PATCH-013]
-  status: pending
+  depends_on: []
+  commits: ["9ddea8dc"]
+  pr: 82
+  status: integrated
 - id: PATCH-016
   title: Force Option for Zone Import
-  depends_on: [PATCH-003, PATCH-018]
-  status: pending
+  depends_on: []
+  commits: ["c3b7d6e7"]
+  pr: 86
+  status: integrated
 - id: PATCH-017
   title: Granular Recordset Policies (create/update/delete)
-  depends_on: [PATCH-016]
-  status: pending
+  depends_on: []
+  commits: ["1907d9a7"]
+  pr: 87
+  status: integrated
 - id: PATCH-018
   title: Zone Sharing (Dalmatian Merge)
-  depends_on: []
-  status: pending
+  depends_on: [PATCH-013]
+  commits: ["c3aa9f3e"]
+  pr: 85
+  status: integrated
 - id: PATCH-019
   title: Remove RE_FIP Backslash (raw string)
   depends_on: []
-  status: pending
+  pr: 88
+  status: upstream 
 - id: PATCH-020
   title: Zone Creation in Foreign Tenants via Policy
   depends_on: [PATCH-006]
-  status: pending
+  commits: ["b03cfab7"]
+  pr: 89
+  status: integrated
 - id: PATCH-021
   title: Catalog Zones for ccloud
   depends_on: []
-  status: pending
+  commits: ["7fe09ce6"]
+  pr: 91
+  status: integrated
 - id: PATCH-022
   title: HTTPS & SVCB Record Types (RFC9460)
   depends_on: []
-  status: pending
+  status: upstream
+  pr: 93
 - id: PATCH-023
   title: Pools RBAC (SOV/IAAS)
   depends_on: [PATCH-006, PATCH-007]
-  status: pending
+  commits: ["51f87633"]
+  pr: 97
+  status: integrated
 - id: PATCH-024
   title: Zone Move Between Pools
-  depends_on: [PATCH-023]
-  status: pending
+  depends_on: []
+  pr: 94
+  status: upstream
 - id: PATCH-025
   title: CVE-2026-71193/71194 (cross-tenant/-pool ownership bypass)
   depends_on: [PATCH-023]
-  status: pending
-- id: PATCH-026
-  title: Introduce patches.yaml
-  depends_on: []
+  commits: ["688026c0"]
+  pr: 95
   status: integrated
-  commits: ["7dbdd68a"]
