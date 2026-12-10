@@ -5,7 +5,7 @@ patches:
   title: GitHub-Actions
   depends_on: []
   status: integrated
-  commits: ["820c801f"]
+  commits: ["c89a8a52"]
   pr: 70
 - id: PATCH-001
   title: CI / Concourse Setup
