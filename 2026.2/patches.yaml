@@ -5,10 +5,11 @@ patches:
   title: GitHub-Actions
   depends_on: []
   status: integrated
-  commits: ["820c801f"]
+  commits: ["c89a8a52"]
   pr: 70
 - id: PATCH-001
   title: CI / Concourse Setup
+  depends_on: []
   status: integrated
   commits: ["26d7e107"]
   pr: 78
@@ -117,7 +118,7 @@ patches:
   title: Remove RE_FIP Backslash (raw string)
   depends_on: []
   pr: 88
-  status: upstream 
+  status: upstreamed
 - id: PATCH-020
   title: Zone Creation in Foreign Tenants via Policy
   depends_on: [PATCH-006]
@@ -133,7 +134,7 @@ patches:
 - id: PATCH-022
   title: HTTPS & SVCB Record Types (RFC9460)
   depends_on: []
-  status: upstream
+  status: upstreamed
   pr: 93
 - id: PATCH-023
   title: Pools RBAC (SOV/IAAS)
@@ -145,7 +146,7 @@ patches:
   title: Zone Move Between Pools
   depends_on: []
   pr: 94
-  status: upstream
+  status: upstreamed
 - id: PATCH-025
   title: CVE-2026-71193/71194 (cross-tenant/-pool ownership bypass)
   depends_on: [PATCH-023]
