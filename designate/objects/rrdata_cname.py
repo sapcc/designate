@@ -25,7 +25,7 @@ class CNAME(Record):
     Defined in: RFC1035
     """
     fields = {
-        'cname': fields.DomainField(maxLength=255)
+        'cname': fields.CnameField(maxLength=255)
     }
 
     def from_string(self, value):
