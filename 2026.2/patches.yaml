@@ -118,7 +118,7 @@ patches:
   title: Remove RE_FIP Backslash (raw string)
   depends_on: []
   pr: 88
-  status: upstreamed 
+  status: upstreamed
 - id: PATCH-020
   title: Zone Creation in Foreign Tenants via Policy
   depends_on: [PATCH-006]
@@ -153,3 +153,9 @@ patches:
   commits: ["688026c0"]
   pr: 95
   status: integrated
+- id: PATCH-001-F01
+  title: Update concourse_unit_test_task for python3.12
+  depends_on: ["PATCH-001"]
+  status: integrated
+  commits: ["1859aeaa"]
+  pr: 104
