@@ -159,3 +159,9 @@ patches:
   status: integrated
   commits: ["1859aeaa"]
   pr: 104
+- id: PATCH-001-F02
+  title: '[PATCH-001-F02] Fix tox installation on Ubuntu Noble'
+  depends_on: ["PATCH-001"]
+  status: integrated
+  commits: ["77b90094"]
+  pr: 105
