@@ -9,6 +9,7 @@ patches:
   pr: 70
 - id: PATCH-001
   title: CI / Concourse Setup
+  depends_on: []
   status: integrated
   commits: ["26d7e107"]
   pr: 78
