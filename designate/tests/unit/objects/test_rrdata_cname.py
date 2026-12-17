@@ -32,6 +32,47 @@ class RRDataCNAMETest(oslotest.base.BaseTestCase):
         self.assertEqual('cname.example.org.', recordset.name)
         self.assertEqual('CNAME', recordset.type)
 
+    def test_cname_rpz_records(self):
+        for name in ('blocked.example.org.', '*.blocked.example.org.'):
+            for data in ('.', '*.'):
+                with self.subTest(name=name, data=data):
+                    recordset = objects.RecordSet(
+                        name=name, type='CNAME',
+                        records=objects.RecordList(objects=[
+                            objects.Record(data=data),
+                        ])
+                    )
+
+                    recordset.validate()
+
+                    self.assertEqual(name, recordset.name)
+                    self.assertEqual(data, recordset.records[0].data)
+
+    def test_cname_wildcard_name(self):
+        recordset = objects.RecordSet(
+            name='*.cname.example.org.', type='CNAME',
+            records=objects.RecordList(objects=[
+                objects.Record(data='server1.example.org.'),
+            ])
+        )
+
+        recordset.validate()
+
+        self.assertEqual('*.cname.example.org.', recordset.name)
+        self.assertEqual('server1.example.org.', recordset.records[0].data)
+
+    def test_cname_invalid_rpz_data(self):
+        for data in ('*', '..', '*..', ' .', '*. ', '*.example.org.'):
+            with self.subTest(data=data):
+                recordset = objects.RecordSet(
+                    name='blocked.example.org.', type='CNAME',
+                    records=objects.RecordList(objects=[
+                        objects.Record(data=data),
+                    ])
+                )
+
+                self.assertRaises(exceptions.InvalidObject, recordset.validate)
+
     def test_cname_invalid_data(self):
         recordset = objects.RecordSet(
             name='cname.example.org.', type='CNAME',

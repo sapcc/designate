@@ -24,6 +24,14 @@ class EnumTest(oslotest.base.BaseTestCase):
 
 
 class DomainFieldTest(oslotest.base.BaseTestCase):
+    def test_rpz_targets_are_not_domain_names(self):
+        for value in ('.', '*.'):
+            with self.subTest(value=value):
+                self.assertRaises(
+                    ValueError, fields.DomainField().coerce,
+                    mock.Mock(), 'domain', value
+                )
+
     def test_not_valid_domain_field(self):
         sub_domain = 'a' * 64
         self.assertRaisesRegex(
@@ -31,6 +39,43 @@ class DomainFieldTest(oslotest.base.BaseTestCase):
             f'Host {sub_domain} is too long',
             fields.DomainField().coerce, mock.Mock(), mock.Mock(),
             f'{sub_domain}.example.org.'
+        )
+
+
+class CnameFieldTest(oslotest.base.BaseTestCase):
+    def test_valid_cname_targets(self):
+        for value in ('.', '*.', 'server.example.org.', 'rpz-passthru.',
+                      'rpz-drop.', 'rpz-tcp-only.'):
+            with self.subTest(value=value):
+                self.assertEqual(
+                    value, fields.CnameField(maxLength=255).coerce(
+                        mock.Mock(), 'cname', value
+                    )
+                )
+
+    def test_invalid_cname_targets(self):
+        for value in (None, '', '*', '..', '*..', ' .', '*. ',
+                      'server.example.org', '*.example.org.'):
+            with self.subTest(value=value):
+                self.assertRaises(
+                    ValueError, fields.CnameField(maxLength=255).coerce,
+                    mock.Mock(), 'cname', value
+                )
+
+    def test_label_too_long(self):
+        value = '%s.example.org.' % ('a' * 64)
+        self.assertRaisesRegex(
+            ValueError, 'is too long',
+            fields.CnameField(maxLength=255).coerce,
+            mock.Mock(), 'cname', value
+        )
+
+    def test_target_too_long(self):
+        value = '.'.join(['a' * 63] * 4) + '.'
+        self.assertRaisesRegex(
+            ValueError, 'Value too long',
+            fields.CnameField(maxLength=255).coerce,
+            mock.Mock(), 'cname', value
         )
 
 
@@ -51,6 +96,23 @@ class EmailFieldTest(oslotest.base.BaseTestCase):
 
 
 class HostFieldTest(oslotest.base.BaseTestCase):
+    def test_wildcard_name(self):
+        value = '*.blocked.example.org.'
+        self.assertEqual(
+            value, fields.HostField(maxLength=255).coerce(
+                mock.Mock(), 'name', value
+            )
+        )
+
+    def test_invalid_wildcard_names(self):
+        for value in ('*.blocked.example.org', 'blocked.*.example.org.',
+                      '**.example.org.', '*blocked.example.org.'):
+            with self.subTest(value=value):
+                self.assertRaises(
+                    ValueError, fields.HostField(maxLength=255).coerce,
+                    mock.Mock(), 'name', value
+                )
+
     def test_is_none(self):
         self.assertIsNone(
             fields.HostField(nullable=True).coerce(
