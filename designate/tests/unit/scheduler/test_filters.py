@@ -826,3 +826,54 @@ class PoolDomainsAttributeFilter(SchedulerFilterTest):
         )
         pools[1].attributes = objects.PoolAttributeList.from_list([])
         self.assertEqual(2, len(pools))
+
+
+class IaasForcedPoolPolicyTest(oslotest.base.BaseTestCase):
+    """A zone from an iaas-* Keystone domain that forces a pool_id."""
+
+    def setUp(self):
+        super().setUp()
+        self.context = mock.Mock()
+        self.context.project_domain_name = 'iaas-0815'
+        self.pool_id = '6c346011-e581-429b-a7a2-6cdf0aba91c3'
+        self.zone = objects.Zone(
+            name='example.com.',
+            type='PRIMARY',
+            email='hostmaster@example.com',
+            tenant_id='b8c7a2c5e7e64cbb9a8a6ef0fc1f2a3b',
+            attributes=objects.ZoneAttributeList.from_list(
+                [{'key': 'pool_id', 'value': self.pool_id}]
+            )
+        )
+        self.pools = objects.PoolList.from_list(
+            [
+                {'id': '5fabcd37-262c-4cf3-8625-7f419434b6df'},
+                {'id': self.pool_id},
+            ]
+        )
+        self.storage = mock.Mock(
+            **{'get_pool.return_value': objects.Pool(id=self.pool_id)}
+        )
+        self.mock_check = self.useFixture(fixtures.MockPatchObject(
+            policy, 'check',
+            return_value=None
+        )).mock
+
+    def _assert_iaas_policy_checked(self, test_filter):
+        pools = test_filter.filter(self.context, self.pools, self.zone)
+
+        self.assertEqual(1, len(pools))
+        self.assertEqual(self.pool_id, pools[0].id)
+        self.mock_check.assert_called_once_with(
+            'iaas_zone_create_forced_pool', self.context,
+            {'project_id': 'b8c7a2c5e7e64cbb9a8a6ef0fc1f2a3b'}
+        )
+
+    def test_attribute_filter(self):
+        self._assert_iaas_policy_checked(
+            attribute_filter.AttributeFilter(storage=self.storage))
+
+    def test_pool_id_attribute_filter(self):
+        self._assert_iaas_policy_checked(
+            pool_id_attribute_filter.PoolIDAttributeFilter(
+                storage=self.storage))

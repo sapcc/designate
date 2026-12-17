@@ -82,10 +82,7 @@ class PoolIDAttributeFilter(base.Filter):
 
                 if domain_name.startswith('iaas'):
                     # Special case - IAAS Keystone Domains
-                    if policy.enforce_new_defaults():
-                        target = {constants.RBAC_PROJECT_ID: zone.tenant_id}
-                    else:
-                        target = {'tenant_id': zone.tenant_id}
+                    target = {constants.RBAC_PROJECT_ID: zone.tenant_id}
                     policy.check('iaas_zone_create_forced_pool',
                                  context,
                                  target)
