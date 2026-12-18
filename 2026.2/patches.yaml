@@ -171,3 +171,9 @@ patches:
   status: integrated
   commits: ["f3ed3fc5"]
   pr: 107
+- id: PATCH-021-F01
+  title: '[PATCH-021-F1] Test admin and member can not get catalog zones'
+  depends_on: ["PATCH-021"]
+  status: integrated
+  commits: ["76536240"]
+  pr: 108
