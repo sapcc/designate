@@ -381,16 +381,16 @@ class ApiV2ZonesTest(v2.ApiV2TestCase):
 
     def test_get_catalog_zone_admin_forbidden(self):
         catalog_zone_fixture = self.get_zone_fixture(fixture=4)
-        catalog_zone = self.storage.create_zone(
+        self.storage.create_zone(
             self.admin_context, objects.Zone.from_dict(catalog_zone_fixture))
 
         self._assert_exception('forbidden', 403, self.client.get,
                                '/zones?type=CATALOG',
-                               headers={'X-Test-Role': 'cloud_dns_admin'})
+                               headers={'X-Test-Role': 'admin'})
 
     def test_get_catalog_zone_member_forbidden(self):
         catalog_zone_fixture = self.get_zone_fixture(fixture=4)
-        catalog_zone = self.storage.create_zone(
+        self.storage.create_zone(
             self.admin_context, objects.Zone.from_dict(catalog_zone_fixture))
 
         self._assert_exception('forbidden', 403, self.client.get,
