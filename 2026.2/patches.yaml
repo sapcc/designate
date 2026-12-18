@@ -165,3 +165,9 @@ patches:
   status: integrated
   commits: ["77b90094"]
   pr: 105
+- id: PATCH-006-F01
+  title: '[PATCH-006-F1] revert create-zone scope to upstream'
+  depends_on: ["PATCH-006"]
+  status: integrated
+  commits: ["f3ed3fc5"]
+  pr: 107
