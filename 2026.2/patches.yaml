@@ -128,9 +128,9 @@ patches:
 - id: PATCH-021
   title: Catalog Zones for ccloud
   depends_on: []
-  commits: ["7fe09ce6"]
-  pr: 91
-  status: integrated
+  commits: ["3174abb8"]
+  pr: 109
+  status: dropped
 - id: PATCH-022
   title: HTTPS & SVCB Record Types (RFC9460)
   depends_on: []
