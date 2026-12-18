@@ -185,6 +185,14 @@ class DomainField(StringFields):
         return value
 
 
+class CnameField(DomainField):
+    def coerce(self, obj, attr, value):
+        # RPZ uses these CNAME targets for NXDOMAIN and NODATA policies.
+        if value in ('.', '*.'):
+            return value
+        return super().coerce(obj, attr, value)
+
+
 class EmailField(StringFields):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
