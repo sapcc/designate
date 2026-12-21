@@ -177,3 +177,9 @@ patches:
   status: integrated
   commits: ["76536240"]
   pr: 108
+- id: PATCH-023-F01
+  title: Fix the iaas forced-pool policy check on 2026.2
+  depends_on: ["PATCH-023"]
+  status: integrated
+  commits: ["99b8da7c"]
+  pr: 98
