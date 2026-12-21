@@ -195,3 +195,9 @@ patches:
   status: integrated
   commits: ["d9cc0e6d"]
   pr: 100
+- id: PATCH-027
+  title: Update the zones of a pool only when its targets change
+  depends_on: []
+  status: integrated
+  commits: ["b5f528fa"]
+  pr: 102
