@@ -189,3 +189,9 @@ patches:
   status: integrated
   commits: ["6bae5972"]
   pr: 99
+- id: PATCH-023-F02
+  title: Make the domain_id scheduler filter only narrow the pool list
+  depends_on: ["PATCH-023"]
+  status: integrated
+  commits: ["d9cc0e6d"]
+  pr: 100
