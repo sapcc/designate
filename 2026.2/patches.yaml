@@ -75,9 +75,9 @@ patches:
 - id: PATCH-012
   title: WSGI Loads secrets.conf
   depends_on: []
-  commits: ["122cdc67"]
-  pr: 80
-  status: integrated
+  commits: ["122cdc67", "3174abb8"]
+  pr: 109
+  status: dropped
 - id: PATCH-013
   title: Non-Unix Serial Formats (RFC1982)
   depends_on: [PATCH-005]
@@ -128,9 +128,9 @@ patches:
 - id: PATCH-021
   title: Catalog Zones for ccloud
   depends_on: []
-  commits: ["3174abb8"]
-  pr: 109
-  status: dropped
+  commits: ["7fe09ce6"]
+  pr: 91
+  status: integrated
 - id: PATCH-022
   title: HTTPS & SVCB Record Types (RFC9460)
   depends_on: []
