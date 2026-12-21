@@ -201,3 +201,9 @@ patches:
   status: integrated
   commits: ["b5f528fa"]
   pr: 102
+- id: PATCH-023-F03
+  title: Forced pool not available
+  depends_on: ["PATCH-023"]
+  status: integrated
+  commits: ["285938a7"]
+  pr: 101
