@@ -23,6 +23,26 @@ import designate.tests.functional
 
 
 class TestDesignateContext(designate.tests.functional.TestCase):
+    def test_to_policy_values(self):
+        ctxt = context.DesignateContext(
+            user_id='12345', project_id='54321', roles=['reader']
+        )
+
+        values = ctxt.to_policy_values()
+
+        self.assertFalse(values['is_admin'])
+        self.assertEqual('12345', values['user_id'])
+        self.assertEqual('54321', values['project_id'])
+        self.assertEqual(['reader'], values['roles'])
+
+    def test_to_policy_values_admin(self):
+        ctxt = context.DesignateContext.get_admin_context()
+
+        values = ctxt.to_policy_values()
+
+        self.assertTrue(values['is_admin'])
+        self.assertIn('admin', values['roles'])
+
     def test_deepcopy(self):
         orig = context.DesignateContext(
             user_id='12345', project_id='54321'

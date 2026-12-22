@@ -115,6 +115,12 @@ class DesignateContext(context.RequestContext):
 
         return copy.deepcopy(d)
 
+    def to_policy_values(self):
+        values = super().to_policy_values()
+        # Preserve the admin flag for legacy custom policy rules.
+        values['is_admin'] = self.is_admin
+        return values
+
     def elevated(self, show_deleted=None, all_tenants=False,
                  edit_managed_records=False, hard_delete=False):
         """Return a version of this context with admin flag set.
