@@ -55,9 +55,8 @@ DESIGNATE_OPTS = [
     cfg.ListOpt(
         'admin_roles',
         default=['admin', 'reader'],
-        help='Roles assigned to the internal admin context used for '
-             'service-to-service calls. Must satisfy the policy rules '
-             'for internal operations.'),
+        help='Roles assigned to the internal admin context used for privileged calls. '
+            'Must satisfy the policy rules for internal operations.'),
 
     cfg.ListOpt('supported_record_type', help='Supported record types',
                 default=['A', 'AAAA', 'CNAME', 'MX', 'SRV', 'TXT', 'SPF', 'NS',
