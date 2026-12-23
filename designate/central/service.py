@@ -3428,7 +3428,7 @@ class Service(service.RPCService):
         if (
                 zone.type == constants.ZONE_CATALOG and
                 not (
-                    context.is_admin and 'admin' in context.roles and
+                    context.is_admin and
                     context.request_id == 'designate-manage'
                 )
         ):
