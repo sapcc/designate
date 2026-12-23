@@ -207,3 +207,9 @@ patches:
   status: integrated
   commits: ["285938a7"]
   pr: 101
+- id: PATCH-028
+  title: '[PATCH] Make internal admin context roles configurable'
+  depends_on: []
+  status: integrated
+  commits: ["f5031e1e"]
+  pr: 111
