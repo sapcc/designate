@@ -213,3 +213,9 @@ patches:
   status: integrated
   commits: ["f5031e1e"]
   pr: 111
+- id: PATCH-023-F04
+  title: '[PATCH-023-F01]  Fix project token scope when creating zones'
+  depends_on: ["PATCH-023"]
+  status: integrated
+  commits: ["b7e248ae"]
+  pr: 112
