@@ -219,3 +219,9 @@ patches:
   status: integrated
   commits: ["b7e248ae"]
   pr: 112
+- id: PATCH-029
+  title: '[PATCH] Fix bug preventing multiple tsigkeys for non default pools'
+  depends_on: []
+  status: integrated
+  commits: ["5e968045"]
+  pr: 113
