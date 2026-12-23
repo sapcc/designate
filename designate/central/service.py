@@ -415,9 +415,8 @@ class Service(service.RPCService):
         if pool_id == CONF['service:central'].default_pool_id:
             return
         criterion = {'scope': 'POOL', 'resource_id': pool_id}
-        try:
-            self.storage.find_tsigkey(context, criterion)
-        except exceptions.TsigKeyNotFound:
+        keys = self.storage.find_tsigkeys(context, criterion)
+        if len(keys) < 1:
             pool = self.storage.get_pool(context, pool_id)
             raise exceptions.BadRequest(
                 'Zones in non-default pools require a TSIG key with '
@@ -914,7 +913,7 @@ class Service(service.RPCService):
         zone.pool_id = self.scheduler.schedule_zone(context, zone)
 
         self._validate_pool_tsig_key(context, zone.pool_id)
-        
+
         # Get Domain name to handle IAAS domains differently
         if context.project_domain_name:
             domain_name = context.project_domain_name.lower()

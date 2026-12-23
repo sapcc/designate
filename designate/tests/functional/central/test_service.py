@@ -623,6 +623,21 @@ class CentralServiceTest(designate.tests.functional.TestCase):
         zone = self.create_zone(**fixture)
         self.assertEqual(second_pool.id, zone.pool_id)
 
+    def test_create_zone_non_default_pool_with_multiple_tsigs(self):
+        fixture = self.get_zone_fixture()
+
+        second_pool = self.create_pool()
+        self.create_tsigkey(
+            name='tsig-key-1', scope='POOL', resource_id=second_pool.id)
+        self.create_tsigkey(
+            name='tsig-key-2', scope='POOL', resource_id=second_pool.id)
+
+        fixture["attributes"] = {}
+        fixture["attributes"]["pool_id"] = second_pool.id
+
+        zone = self.create_zone(**fixture)
+        self.assertEqual(second_pool.id, zone.pool_id)
+
     def test_create_zone_over_tld(self):
         values = dict(
             name='example.com.',
