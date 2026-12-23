@@ -153,7 +153,7 @@ class DesignateContext(context.RequestContext):
     def get_admin_context(cls, **kwargs):
         # TODO(kiall): Remove Me
         kwargs['is_admin'] = True
-        kwargs['roles'] = ['admin', 'reader']
+        kwargs['roles'] = list(CONF.admin_roles)
 
         return cls(None, **kwargs)
 
