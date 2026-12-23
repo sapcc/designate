@@ -17,6 +17,7 @@ import oslotest.base
 
 from designate.api.v2.controllers import zones
 from designate.central import rpcapi
+from designate import context
 from designate import objects
 
 
@@ -62,6 +63,34 @@ class TestZonesAPI(oslotest.base.BaseTestCase):
         self.controller.post_all()
 
         self.assertEqual(201, mock_response.status_int)
+
+    @mock.patch('pecan.response')
+    @mock.patch('pecan.request')
+    def test_post_all_preserves_project_scope(self, mock_request,
+                                             mock_response):
+        ctxt = context.DesignateContext(project_id='project-id')
+        mock_request.environ = {
+            'context': ctxt,
+            'keystone.token_info': {'token': {'project': {'domain': {
+                'id': 'domain-id', 'name': 'iaas',
+            }}}},
+        }
+        mock_request.body_dict = {
+            'name': 'example.com.',
+            'email': 'example@example.com',
+        }
+        mock_response.headers = {}
+        self.zone.type = 'PRIMARY'
+        self.zone.status = 'ERROR'
+        self.central_api.create_zone.return_value = self.zone
+
+        self.controller.post_all()
+
+        self.assertIs(ctxt, self.central_api.create_zone.call_args.args[0])
+        self.assertEqual('project-id', ctxt.project_id)
+        self.assertEqual('domain-id', ctxt.project_domain_id)
+        self.assertEqual('iaas', ctxt.project_domain_name)
+        self.assertIsNone(ctxt.to_policy_values()['domain_id'])
 
     @mock.patch('pecan.response')
     @mock.patch('pecan.request')
