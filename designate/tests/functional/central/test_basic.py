@@ -125,6 +125,7 @@ class CentralBasic(designate.tests.functional.TestCase):
             'get_zone.return_value': MockZone(),
             'get_pool.return_value': MockPool(),
             'find_pools.return_value': pool_list,
+            'find_tsigkeys.return_value': [mock.Mock()],
         }
 
         self.mock_policy = mock.NonCallableMock(spec_set=[
