@@ -124,7 +124,9 @@ class DesignateContext(context.RequestContext):
         context.is_admin = True
 
         # NOTE(kiall): Ugly - required to match http://tinyurl.com/o3y8qmw
-        context.roles.append('admin')
+        for role in CONF.admin_roles:
+            if role not in context.roles:
+                context.roles.append(role)
 
         if show_deleted is not None:
             context.show_deleted = show_deleted
