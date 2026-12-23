@@ -123,7 +123,6 @@ class DesignateContext(context.RequestContext):
         context = self.deepcopy()
         context.is_admin = True
 
-        # NOTE(kiall): Ugly - required to match http://tinyurl.com/o3y8qmw
         for role in CONF.admin_roles:
             if role not in context.roles:
                 context.roles.append(role)
